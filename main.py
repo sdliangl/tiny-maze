@@ -1,9 +1,12 @@
-o=open
-from os import*
-n=listdir('/input')[0];L=o('/input/'+n).read().split();r='';i=1
+import glob
+f,=glob.glob('/input/*')
+L=open(f).read().splitlines();i=1;o=[]
 while i<len(L):
- R=int(L[i]);w=len(L[i+2])+1;g='#'.join(L[i+2:(i:=i+R+2)])
- a={j for j,c in enumerate(g)if c!='#'};f=s={g.find('S')};e=g.find('E');d=0
- while f and e not in f:f=({p+q for p in f for q in(1,-1,w,-w)}&a)-s;s|=f;d+=1
- r+=f'{d*(e in f)or-1}\n'
-o('/output/'+n[:-2]+'out','w').write(r)
+ r,c=map(int,L[i].split());w=c+2
+ g='#'*w+'#'+'##'.join(L[i+1:i+1+r])+'#'*w+'#';i+=r+1
+ d=[-1]*len(g);q=[g.index('S')];d[q[0]]=0
+ for x in q:
+  for y in x-1,x+1,x-w,x+w:
+   if g[y]>'#'and d[y]<0:d[y]=d[x]+1;q+=y,
+ o+=d[g.index('E')],
+open('/output/'+f[7:-3]+'.out','w').write('\n'.join(map(str,o)))
